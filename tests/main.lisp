@@ -4,7 +4,7 @@
 
 (defun fixture (name &rest options)
   (let ((dir (asdf:system-relative-pathname "asdf-wasm" "tests/data/")))
-    (eval (list 'asdf:defsystem name :pathname (namestring dir)
+    (eval (list 'asdf:defsystem name :pathname dir
                 :components (list (list* :wasm-file "unit" options))))
     (asdf:load-system name :force t)))
 
