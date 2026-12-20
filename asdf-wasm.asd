@@ -14,5 +14,7 @@
   :pathname "tests"
   :components ((:file "main"))
   :perform (asdf:test-op (o c)
-             (unless (uiop:symbol-call :rove :run c)
-               (error "Tests failed for ~A" (asdf:component-name c)))))
+                         (let ((asdf/session:*asdf-session* nil))
+                           ;; Fixture loads use :force and need their own ASDF sessions.
+                           (unless (uiop:symbol-call :rove :run-suite :asdf-wasm/tests)
+                             (error "Tests failed for ~A" (asdf:component-name c))))))
